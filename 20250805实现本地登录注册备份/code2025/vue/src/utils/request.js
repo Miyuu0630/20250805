@@ -45,7 +45,5 @@ request.interceptors.response.use(
         return Promise.reject(error)
     }
 )
-request.get('admin/selectAll').then(res => {
-    console.log(res)
-})
+// 移除无效的admin/selectAll请求
 export default request

@@ -11,8 +11,10 @@
         </el-form-item>
         <el-form-item prop="role">
           <el-select size="large" style="width: 100%" v-model="data.form.role">
-            <el-option label="管理员" value="ADMIN"></el-option>
-            <el-option label="普通用户" value="USER"></el-option>
+            <el-option label="管理员" value="admin"></el-option>
+            <el-option label="个人用户" value="personal"></el-option>
+            <el-option label="企业用户" value="enterprise"></el-option>
+            <el-option label="航司用户" value="airline"></el-option>
           </el-select>
         </el-form-item>
         <div style="margin-bottom: 20px">
@@ -35,7 +37,7 @@ import router from "@/router/index.js";
 const formRef = ref()
 const data = reactive({
   dialogVisible: true,
-  form: { role: 'ADMIN' },
+  form: { role: 'admin' },
   rules: {
     username: [
       { required: true, message: '请输入账号', trigger: 'blur' },
@@ -44,15 +46,21 @@ const data = reactive({
     password: [
       { required: true, message: '请输入密码', trigger: 'blur' }
     ],
+    role: [
+      { required: true, message: '请选择角色', trigger: 'change' }
+    ]
   }
 })
 
 const login = () => {
   formRef.value.validate((valid) => {
     if (valid) {
-      request.post('/login', data.form).then(res => {
+      request.post('/user/login', {
+        username: data.form.username,
+        password: data.form.password,
+        registerSource: data.form.role
+      }).then(res => {
         if (res.code === '200') {
-          // 存储用户信息
           localStorage.setItem("code_user", JSON.stringify(res.data || {}))
           ElMessage.success('登录成功')
           router.push('/manager/home')

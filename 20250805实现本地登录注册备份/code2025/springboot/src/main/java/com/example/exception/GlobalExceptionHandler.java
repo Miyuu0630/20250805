@@ -1,11 +1,12 @@
 package com.example.exception;
 
-import com.example.common.Result;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
+
+import com.example.domain.Result;
 
 /**
  * 全局异常捕获器
