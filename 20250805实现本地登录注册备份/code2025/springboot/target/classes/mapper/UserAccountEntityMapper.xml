@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.UserAccountEntityMapper">
+    <insert id="insert" parameterType="com.example.persistence.entity.UserAccountEntity">
+        INSERT INTO user_account_entity
+        (date_created, last_modified, record_status, remarks, sort_priority, version, account_open_code, address, avatar_url, birthday, city, email, failure_count, failure_time, gender, mobile, nick_name, password, province, username, register_source, status)
+        VALUES
+        (#{dateCreated}, #{lastModified}, #{recordStatus}, #{remarks}, #{sortPriority}, #{version}, #{accountOpenCode}, #{address}, #{avatarUrl}, #{birthday}, #{city}, #{email}, #{failureCount}, #{failureTime}, #{gender}, #{mobile}, #{nickName}, #{password}, #{province}, #{username}, #{registerSource}, #{status})
+    </insert>
+    <update id="update" parameterType="com.example.persistence.entity.UserAccountEntity">
+        UPDATE user_account_entity
+        SET date_created=#{dateCreated}, last_modified=#{lastModified}, record_status=#{recordStatus}, remarks=#{remarks}, sort_priority=#{sortPriority}, version=#{version}, account_open_code=#{accountOpenCode}, address=#{address}, avatar_url=#{avatarUrl}, birthday=#{birthday}, city=#{city}, email=#{email}, failure_count=#{failureCount}, failure_time=#{failureTime}, gender=#{gender}, mobile=#{mobile}, nick_name=#{nickName}, password=#{password}, province=#{province}, username=#{username}, register_source=#{registerSource}, status=#{status}
+        WHERE id=#{id}
+    </update>
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM user_account_entity WHERE id=#{id}
+    </delete>
+    <select id="selectById" parameterType="long" resultType="com.example.persistence.entity.UserAccountEntity">
+        SELECT * FROM user_account_entity WHERE id=#{id}
+    </select>
+    <select id="selectAll" resultType="com.example.persistence.entity.UserAccountEntity">
+        SELECT * FROM user_account_entity
+    </select>
+</mapper>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.Oauth2AuthorizationConsentMapper">
+    <insert id="insert" parameterType="com.example.persistence.entity.Oauth2AuthorizationConsent">
+        INSERT INTO oauth2_authorization_consent (registered_client_id, principal_name, authorities)
+        VALUES (#{registeredClientId}, #{principalName}, #{authorities})
+    </insert>
+    <delete id="deleteByRegisteredClientId" parameterType="string">
+        DELETE FROM oauth2_authorization_consent WHERE registered_client_id=#{registeredClientId}
+    </delete>
+    <select id="selectByRegisteredClientId" parameterType="string" resultType="com.example.persistence.entity.Oauth2AuthorizationConsent">
+        SELECT * FROM oauth2_authorization_consent WHERE registered_client_id=#{registeredClientId}
+    </select>
+    <select id="selectAll" resultType="com.example.persistence.entity.Oauth2AuthorizationConsent">
+        SELECT * FROM oauth2_authorization_consent
+    </select>
+</mapper>

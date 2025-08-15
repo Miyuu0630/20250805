@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.RoleEntityMapper">
+    <insert id="insert" parameterType="com.example.persistence.entity.RoleEntity">
+        INSERT INTO role_entity
+        (date_created, last_modified, record_status, remarks, sort_priority, version, role_name, role_type, level)
+        VALUES
+        (#{dateCreated}, #{lastModified}, #{recordStatus}, #{remarks}, #{sortPriority}, #{version}, #{roleName}, #{roleType}, #{level})
+    </insert>
+    <update id="update" parameterType="com.example.persistence.entity.RoleEntity">
+        UPDATE role_entity
+        SET date_created=#{dateCreated}, last_modified=#{lastModified}, record_status=#{recordStatus}, remarks=#{remarks}, sort_priority=#{sortPriority}, version=#{version}, role_name=#{roleName}, role_type=#{roleType}, level=#{level}
+        WHERE id=#{id}
+    </update>
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM role_entity WHERE id=#{id}
+    </delete>
+    <select id="selectById" parameterType="long" resultType="com.example.persistence.entity.RoleEntity">
+        SELECT * FROM role_entity WHERE id=#{id}
+    </select>
+    <select id="selectAll" resultType="com.example.persistence.entity.RoleEntity">
+        SELECT * FROM role_entity
+    </select>
+</mapper>

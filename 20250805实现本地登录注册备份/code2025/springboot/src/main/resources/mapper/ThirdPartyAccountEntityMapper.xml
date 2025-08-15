@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ThirdPartyAccountEntityMapper">
+    <insert id="insert" parameterType="com.example.persistence.entity.ThirdPartyAccountEntity">
+        INSERT INTO third_party_account_entity
+        (date_created, last_modified, record_status, remarks, sort_priority, version, account_open_code, avatar_url, nick_name, third_party, third_party_account_id)
+        VALUES
+        (#{dateCreated}, #{lastModified}, #{recordStatus}, #{remarks}, #{sortPriority}, #{version}, #{accountOpenCode}, #{avatarUrl}, #{nickName}, #{thirdParty}, #{thirdPartyAccountId})
+    </insert>
+    <update id="update" parameterType="com.example.persistence.entity.ThirdPartyAccountEntity">
+        UPDATE third_party_account_entity
+        SET date_created=#{dateCreated}, last_modified=#{lastModified}, record_status=#{recordStatus}, remarks=#{remarks}, sort_priority=#{sortPriority}, version=#{version}, account_open_code=#{accountOpenCode}, avatar_url=#{avatarUrl}, nick_name=#{nickName}, third_party=#{thirdParty}, third_party_account_id=#{thirdPartyAccountId}
+        WHERE id=#{id}
+    </update>
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM third_party_account_entity WHERE id=#{id}
+    </delete>
+    <select id="selectById" parameterType="long" resultType="com.example.persistence.entity.ThirdPartyAccountEntity">
+        SELECT * FROM third_party_account_entity WHERE id=#{id}
+    </select>
+    <select id="selectAll" resultType="com.example.persistence.entity.ThirdPartyAccountEntity">
+        SELECT * FROM third_party_account_entity
+    </select>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ThirdPartyAccountEntityRolesMapper">
+    <insert id="insert" parameterType="com.example.persistence.entity.ThirdPartyAccountEntityRoles">
+        INSERT INTO third_party_account_entity_roles (third_party_account_id, role_id)
+        VALUES (#{thirdPartyAccountId}, #{roleId})
+    </insert>
+    <delete id="deleteByThirdPartyAccountId" parameterType="long">
+        DELETE FROM third_party_account_entity_roles WHERE third_party_account_id=#{thirdPartyAccountId}
+    </delete>
+    <delete id="deleteByRoleId" parameterType="long">
+        DELETE FROM third_party_account_entity_roles WHERE role_id=#{roleId}
+    </delete>
+    <select id="selectByThirdPartyAccountId" parameterType="long" resultType="com.example.persistence.entity.ThirdPartyAccountEntityRoles">
+        SELECT * FROM third_party_account_entity_roles WHERE third_party_account_id=#{thirdPartyAccountId}
+    </select>
+    <select id="selectByRoleId" parameterType="long" resultType="com.example.persistence.entity.ThirdPartyAccountEntityRoles">
+        SELECT * FROM third_party_account_entity_roles WHERE role_id=#{roleId}
+    </select>
+</mapper>

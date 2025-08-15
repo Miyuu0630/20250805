@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.OauthClientEntityMapper">
+    <insert id="insert" parameterType="com.example.persistence.entity.OauthClientEntity">
+        INSERT INTO oauth_client_entity
+        (date_created, last_modified, record_status, remarks, sort_priority, version, access_token_validity, additional_information, application_name, authorities, authorized_grant_types, auto_approve, client_id, client_secret, expiration_date, refresh_token_validity, resource_ids, scope, web_server_redirect_uri)
+        VALUES
+        (#{dateCreated}, #{lastModified}, #{recordStatus}, #{remarks}, #{sortPriority}, #{version}, #{accessTokenValidity}, #{additionalInformation}, #{applicationName}, #{authorities}, #{authorizedGrantTypes}, #{autoApprove}, #{clientId}, #{clientSecret}, #{expirationDate}, #{refreshTokenValidity}, #{resourceIds}, #{scope}, #{webServerRedirectUri})
+    </insert>
+    <update id="update" parameterType="com.example.persistence.entity.OauthClientEntity">
+        UPDATE oauth_client_entity
+        SET date_created=#{dateCreated}, last_modified=#{lastModified}, record_status=#{recordStatus}, remarks=#{remarks}, sort_priority=#{sortPriority}, version=#{version}, access_token_validity=#{accessTokenValidity}, additional_information=#{additionalInformation}, application_name=#{applicationName}, authorities=#{authorities}, authorized_grant_types=#{authorizedGrantTypes}, auto_approve=#{autoApprove}, client_id=#{clientId}, client_secret=#{clientSecret}, expiration_date=#{expirationDate}, refresh_token_validity=#{refreshTokenValidity}, resource_ids=#{resourceIds}, scope=#{scope}, web_server_redirect_uri=#{webServerRedirectUri}
+        WHERE id=#{id}
+    </update>
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM oauth_client_entity WHERE id=#{id}
+    </delete>
+    <select id="selectById" parameterType="long" resultType="com.example.persistence.entity.OauthClientEntity">
+        SELECT * FROM oauth_client_entity WHERE id=#{id}
+    </select>
+    <select id="selectAll" resultType="com.example.persistence.entity.OauthClientEntity">
+        SELECT * FROM oauth_client_entity
+    </select>
+</mapper>

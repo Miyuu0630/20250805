@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.Oauth2AuthorizationMapper">
+    <insert id="insert" parameterType="com.example.persistence.entity.Oauth2Authorization">
+        INSERT INTO oauth2_authorization
+        (id, registered_client_id, principal_name, authorization_grant_type, authorized_scopes, attributes, state, authorization_code_value, authorization_code_issued_at, authorization_code_expires_at, authorization_code_metadata, access_token_value, access_token_issued_at, access_token_expires_at, access_token_metadata, access_token_type, access_token_scopes, refresh_token_value, refresh_token_issued_at, refresh_token_expires_at, refresh_token_metadata, oidc_id_token_value, oidc_id_token_issued_at, oidc_id_token_expires_at, oidc_id_token_metadata, oidc_id_token_claims, user_code_value, user_code_issued_at, user_code_expires_at, user_code_metadata, device_code_value, device_code_issued_at, device_code_expires_at, device_code_metadata)
+        VALUES
+        (#{id}, #{registeredClientId}, #{principalName}, #{authorizationGrantType}, #{authorizedScopes}, #{attributes}, #{state}, #{authorizationCodeValue}, #{authorizationCodeIssuedAt}, #{authorizationCodeExpiresAt}, #{authorizationCodeMetadata}, #{accessTokenValue}, #{accessTokenIssuedAt}, #{accessTokenExpiresAt}, #{accessTokenMetadata}, #{accessTokenType}, #{accessTokenScopes}, #{refreshTokenValue}, #{refreshTokenIssuedAt}, #{refreshTokenExpiresAt}, #{refreshTokenMetadata}, #{oidcIdTokenValue}, #{oidcIdTokenIssuedAt}, #{oidcIdTokenExpiresAt}, #{oidcIdTokenMetadata}, #{oidcIdTokenClaims}, #{userCodeValue}, #{userCodeIssuedAt}, #{userCodeExpiresAt}, #{userCodeMetadata}, #{deviceCodeValue}, #{deviceCodeIssuedAt}, #{deviceCodeExpiresAt}, #{deviceCodeMetadata})
+    </insert>
+    <update id="update" parameterType="com.example.persistence.entity.Oauth2Authorization">
+        UPDATE oauth2_authorization
+        SET registered_client_id=#{registeredClientId}, principal_name=#{principalName}, authorization_grant_type=#{authorizationGrantType}, authorized_scopes=#{authorizedScopes}, attributes=#{attributes}, state=#{state}, authorization_code_value=#{authorizationCodeValue}, authorization_code_issued_at=#{authorizationCodeIssuedAt}, authorization_code_expires_at=#{authorizationCodeExpiresAt}, authorization_code_metadata=#{authorizationCodeMetadata}, access_token_value=#{accessTokenValue}, access_token_issued_at=#{accessTokenIssuedAt}, access_token_expires_at=#{accessTokenExpiresAt}, access_token_metadata=#{accessTokenMetadata}, access_token_type=#{accessTokenType}, access_token_scopes=#{accessTokenScopes}, refresh_token_value=#{refreshTokenValue}, refresh_token_issued_at=#{refreshTokenIssuedAt}, refresh_token_expires_at=#{refreshTokenExpiresAt}, refresh_token_metadata=#{refreshTokenMetadata}, oidc_id_token_value=#{oidcIdTokenValue}, oidc_id_token_issued_at=#{oidcIdTokenIssuedAt}, oidc_id_token_expires_at=#{oidcIdTokenExpiresAt}, oidc_id_token_metadata=#{oidcIdTokenMetadata}, oidc_id_token_claims=#{oidcIdTokenClaims}, user_code_value=#{userCodeValue}, user_code_issued_at=#{userCodeIssuedAt}, user_code_expires_at=#{userCodeExpiresAt}, user_code_metadata=#{userCodeMetadata}, device_code_value=#{deviceCodeValue}, device_code_issued_at=#{deviceCodeIssuedAt}, device_code_expires_at=#{deviceCodeExpiresAt}, device_code_metadata=#{deviceCodeMetadata}
+        WHERE id=#{id}
+    </update>
+    <delete id="deleteById" parameterType="string">
+        DELETE FROM oauth2_authorization WHERE id=#{id}
+    </delete>
+    <select id="selectById" parameterType="string" resultType="com.example.persistence.entity.Oauth2Authorization">
+        SELECT * FROM oauth2_authorization WHERE id=#{id}
+    </select>
+    <select id="selectAll" resultType="com.example.persistence.entity.Oauth2Authorization">
+        SELECT * FROM oauth2_authorization
+    </select>
+</mapper>

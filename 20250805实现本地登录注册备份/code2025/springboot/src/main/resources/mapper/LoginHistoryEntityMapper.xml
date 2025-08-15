@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.LoginHistoryEntityMapper">
+    <insert id="insert" parameterType="com.example.persistence.entity.LoginHistoryEntity">
+        INSERT INTO login_history_entity
+        (date_created, last_modified, record_status, remarks, sort_priority, version, client_id, device, ip, username, session_id)
+        VALUES
+        (#{dateCreated}, #{lastModified}, #{recordStatus}, #{remarks}, #{sortPriority}, #{version}, #{clientId}, #{device}, #{ip}, #{username}, #{sessionId})
+    </insert>
+    <update id="update" parameterType="com.example.persistence.entity.LoginHistoryEntity">
+        UPDATE login_history_entity
+        SET date_created=#{dateCreated}, last_modified=#{lastModified}, record_status=#{recordStatus}, remarks=#{remarks}, sort_priority=#{sortPriority}, version=#{version}, client_id=#{clientId}, device=#{device}, ip=#{ip}, username=#{username}, session_id=#{sessionId}
+        WHERE id=#{id}
+    </update>
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM login_history_entity WHERE id=#{id}
+    </delete>
+    <select id="selectById" parameterType="long" resultType="com.example.persistence.entity.LoginHistoryEntity">
+        SELECT * FROM login_history_entity WHERE id=#{id}
+    </select>
+    <select id="selectByUsername" parameterType="string" resultType="com.example.persistence.entity.LoginHistoryEntity">
+        SELECT * FROM login_history_entity WHERE username=#{username}
+    </select>
+    <select id="selectAll" resultType="com.example.persistence.entity.LoginHistoryEntity">
+        SELECT * FROM login_history_entity
+    </select>
+</mapper>

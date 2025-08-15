@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.SmsVerificationCodeMapper">
+    <insert id="insert" parameterType="com.example.persistence.entity.SmsVerificationCode">
+        INSERT INTO sms_verification_code
+        (mobile, code, expire_time, used)
+        VALUES
+        (#{mobile}, #{code}, #{expireTime}, #{used})
+    </insert>
+    <update id="update" parameterType="com.example.persistence.entity.SmsVerificationCode">
+        UPDATE sms_verification_code
+        SET mobile=#{mobile}, code=#{code}, expire_time=#{expireTime}, used=#{used}
+        WHERE id=#{id}
+    </update>
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM sms_verification_code WHERE id=#{id}
+    </delete>
+    <select id="selectById" parameterType="long" resultType="com.example.persistence.entity.SmsVerificationCode">
+        SELECT * FROM sms_verification_code WHERE id=#{id}
+    </select>
+    <select id="selectByMobile" parameterType="string" resultType="com.example.persistence.entity.SmsVerificationCode">
+        SELECT * FROM sms_verification_code WHERE mobile=#{mobile}
+    </select>
+    <select id="selectAll" resultType="com.example.persistence.entity.SmsVerificationCode">
+        SELECT * FROM sms_verification_code
+    </select>
+</mapper>
