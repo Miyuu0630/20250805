@@ -1,0 +1,32 @@
+2025-08-18T13:27:19.085+08:00  INFO 17868 --- [sso-server] [main] o.e.ssoserver.SsoServerApplicationTests  : Starting SsoServerApplicationTests using Java 23.0.1 with PID 17868 (started by TiaRa1n_ in E:\allcode\20250805\sso-server)
+2025-08-18T13:27:19.086+08:00 DEBUG 17868 --- [sso-server] [main] o.e.ssoserver.SsoServerApplicationTests  : Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-18T13:27:19.087+08:00  INFO 17868 --- [sso-server] [main] o.e.ssoserver.SsoServerApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2025-08-18T13:27:19.917+08:00  INFO 17868 --- [sso-server] [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-08-18T13:27:19.919+08:00  INFO 17868 --- [sso-server] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-08-18T13:27:19.938+08:00  INFO 17868 --- [sso-server] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 10 ms. Found 0 JPA repository interfaces.
+2025-08-18T13:27:19.962+08:00  INFO 17868 --- [sso-server] [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-08-18T13:27:19.963+08:00  INFO 17868 --- [sso-server] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-08-18T13:27:19.975+08:00  INFO 17868 --- [sso-server] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 4 ms. Found 0 Redis repository interfaces.
+2025-08-18T13:27:20.655+08:00  INFO 17868 --- [sso-server] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-08-18T13:27:20.870+08:00  INFO 17868 --- [sso-server] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@63de4fa
+2025-08-18T13:27:20.871+08:00  INFO 17868 --- [sso-server] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-08-18T13:27:20.918+08:00  INFO 17868 --- [sso-server] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-08-18T13:27:20.963+08:00  INFO 17868 --- [sso-server] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.22.Final
+2025-08-18T13:27:21.008+08:00  INFO 17868 --- [sso-server] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-08-18T13:27:21.291+08:00  INFO 17868 --- [sso-server] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-08-18T13:27:21.383+08:00  INFO 17868 --- [sso-server] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 9.2
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-08-18T13:27:21.564+08:00  INFO 17868 --- [sso-server] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-08-18T13:27:21.572+08:00  INFO 17868 --- [sso-server] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-08-18T13:27:22.314+08:00  WARN 17868 --- [sso-server] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-08-18T13:27:22.361+08:00  INFO 17868 --- [sso-server] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsServiceImpl
+2025-08-18T13:27:23.746+08:00  INFO 17868 --- [sso-server] [main] o.e.ssoserver.SsoServerApplicationTests  : Started SsoServerApplicationTests in 5.063 seconds (process running for 6.473)
+2025-08-18T13:27:24.212+08:00  INFO 17868 --- [sso-server] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-08-18T13:27:24.213+08:00  INFO 17868 --- [sso-server] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-08-18T13:27:24.219+08:00  INFO 17868 --- [sso-server] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

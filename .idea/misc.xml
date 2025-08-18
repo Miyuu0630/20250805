@@ -5,6 +5,8 @@
     <option name="originalFiles">
       <list>
         <option value="$PROJECT_DIR$/20250805实现本地登录注册备份/code2025/springboot/pom.xml" />
+        <option value="$PROJECT_DIR$/business-app/code2025/springboot/pom.xml" />
+        <option value="$PROJECT_DIR$/sso-server/pom.xml" />
       </list>
     </option>
   </component>

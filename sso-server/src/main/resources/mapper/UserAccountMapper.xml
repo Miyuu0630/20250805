@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.ssoserver.mapper.UserAccountMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="org.example.ssoserver.persistence.entity.UserAccountEntity">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="date_created" property="dateCreated" jdbcType="TIMESTAMP"/>
+        <result column="last_modified" property="lastModified" jdbcType="TIMESTAMP"/>
+        <result column="record_status" property="recordStatus" jdbcType="INTEGER"/>
+        <result column="remarks" property="remarks" jdbcType="VARCHAR"/>
+        <result column="sort_priority" property="sortPriority" jdbcType="INTEGER"/>
+        <result column="version" property="version" jdbcType="INTEGER"/>
+        <result column="account_open_code" property="accountOpenCode" jdbcType="VARCHAR"/>
+        <result column="address" property="address" jdbcType="VARCHAR"/>
+        <result column="avatar_url" property="avatarUrl" jdbcType="VARCHAR"/>
+        <result column="birthday" property="birthday" jdbcType="DATE"/>
+        <result column="city" property="city" jdbcType="VARCHAR"/>
+        <result column="email" property="email" jdbcType="VARCHAR"/>
+        <result column="failure_count" property="failureCount" jdbcType="INTEGER"/>
+        <result column="failure_time" property="failureTime" jdbcType="TIMESTAMP"/>
+        <result column="gender" property="gender" jdbcType="VARCHAR"/>
+        <result column="mobile" property="mobile" jdbcType="VARCHAR"/>
+        <result column="nick_name" property="nickName" jdbcType="VARCHAR"/>
+        <result column="password" property="password" jdbcType="VARCHAR"/>
+        <result column="province" property="province" jdbcType="VARCHAR"/>
+        <result column="username" property="username" jdbcType="VARCHAR"/>
+        <result column="register_source" property="registerSource" jdbcType="VARCHAR"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <!-- 基础字段 -->
+    <sql id="Base_Column_List">
+        id, date_created, last_modified, record_status, remarks, sort_priority, version,
+        account_open_code, address, avatar_url, birthday, city, email, failure_count, failure_time,
+        gender, mobile, nick_name, password, province, username, register_source, status
+    </sql>
+
+    <!-- 根据用户名查找用户 -->
+    <select id="findByUsername" parameterType="string" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM sso_users
+        WHERE username = #{username}
+    </select>
+
+    <!-- 根据ID查找用户 -->
+    <select id="findById" parameterType="long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM sso_users
+        WHERE id = #{id}
+    </select>
+
+    <!-- 根据邮箱查找用户 -->
+    <select id="findByEmail" parameterType="string" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM sso_users
+        WHERE email = #{email}
+    </select>
+
+    <!-- 根据手机号查找用户 -->
+    <select id="findByMobile" parameterType="string" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM sso_users
+        WHERE mobile = #{mobile}
+    </select>
+
+    <!-- 查找所有用户 -->
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM sso_users
+        ORDER BY date_created DESC
+    </select>
+
+    <!-- 根据用户名和昵称模糊查询 -->
+    <select id="findByUsernameAndName" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM sso_users
+        <where>
+            <if test="username != null and username != ''">
+                AND username LIKE CONCAT('%', #{username}, '%')
+            </if>
+            <if test="nickName != null and nickName != ''">
+                AND nick_name LIKE CONCAT('%', #{nickName}, '%')
+            </if>
+        </where>
+        ORDER BY date_created DESC
+    </select>
+
+    <!-- 插入新用户 -->
+    <insert id="insert" parameterType="org.example.ssoserver.persistence.entity.UserAccountEntity" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sso_users (
+            date_created, last_modified, record_status, remarks, sort_priority, version,
+            account_open_code, address, avatar_url, birthday, city, email, failure_count, failure_time,
+            gender, mobile, nick_name, password, province, username, register_source, status
+        ) VALUES (
+            #{dateCreated}, #{lastModified}, #{recordStatus}, #{remarks}, #{sortPriority}, #{version},
+            #{accountOpenCode}, #{address}, #{avatarUrl}, #{birthday}, #{city}, #{email}, #{failureCount}, #{failureTime},
+            #{gender}, #{mobile}, #{nickName}, #{password}, #{province}, #{username}, #{registerSource}, #{status}
+        )
+    </insert>
+
+    <!-- 更新用户信息 -->
+    <update id="update" parameterType="org.example.ssoserver.persistence.entity.UserAccountEntity">
+        UPDATE sso_users
+        <set>
+            <if test="lastModified != null">last_modified = #{lastModified},</if>
+            <if test="recordStatus != null">record_status = #{recordStatus},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="sortPriority != null">sort_priority = #{sortPriority},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="accountOpenCode != null">account_open_code = #{accountOpenCode},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="avatarUrl != null">avatar_url = #{avatarUrl},</if>
+            <if test="birthday != null">birthday = #{birthday},</if>
+            <if test="city != null">city = #{city},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="failureCount != null">failure_count = #{failureCount},</if>
+            <if test="failureTime != null">failure_time = #{failureTime},</if>
+            <if test="gender != null">gender = #{gender},</if>
+            <if test="mobile != null">mobile = #{mobile},</if>
+            <if test="nickName != null">nick_name = #{nickName},</if>
+            <if test="password != null">password = #{password},</if>
+            <if test="province != null">province = #{province},</if>
+            <if test="username != null">username = #{username},</if>
+            <if test="registerSource != null">register_source = #{registerSource},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据ID删除用户 -->
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM sso_users WHERE id = #{id}
+    </delete>
+
+    <!-- 更新用户状态 -->
+    <update id="updateStatus">
+        UPDATE sso_users SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <!-- 更新用户密码 -->
+    <update id="updatePassword">
+        UPDATE sso_users SET password = #{password} WHERE id = #{id}
+    </update>
+
+    <!-- 更新登录失败次数 -->
+    <update id="updateFailureCount">
+        UPDATE sso_users 
+        SET failure_count = #{failureCount}, failure_time = #{failureTime}
+        WHERE id = #{id}
+    </update>
+
+</mapper>

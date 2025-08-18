@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.ssoserver.mapper.RoleMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="org.example.ssoserver.persistence.entity.RoleEntity">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="date_created" property="dateCreated" jdbcType="TIMESTAMP"/>
+        <result column="last_modified" property="lastModified" jdbcType="TIMESTAMP"/>
+        <result column="record_status" property="recordStatus" jdbcType="INTEGER"/>
+        <result column="remarks" property="remarks" jdbcType="VARCHAR"/>
+        <result column="sort_priority" property="sortPriority" jdbcType="INTEGER"/>
+        <result column="version" property="version" jdbcType="INTEGER"/>
+        <result column="role_name" property="roleName" jdbcType="VARCHAR"/>
+        <result column="role_type" property="roleType" jdbcType="VARCHAR"/>
+        <result column="level" property="level" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <!-- 基础字段 -->
+    <sql id="Base_Column_List">
+        id, date_created, last_modified, record_status, remarks, sort_priority, version,
+        role_name, role_type, level
+    </sql>
+
+    <!-- 根据ID查找角色 -->
+    <select id="findById" parameterType="long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM sso_roles
+        WHERE id = #{id}
+    </select>
+
+    <!-- 根据角色名查找角色 -->
+    <select id="findByRoleName" parameterType="string" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM sso_roles
+        WHERE role_name = #{roleName}
+    </select>
+
+    <!-- 根据角色类型查找角色 -->
+    <select id="findByRoleType" parameterType="string" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM sso_roles
+        WHERE role_type = #{roleType}
+        ORDER BY level DESC
+    </select>
+
+    <!-- 查找所有角色 -->
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM sso_roles
+        ORDER BY level DESC, date_created DESC
+    </select>
+
+    <!-- 根据用户ID查找用户的所有角色 -->
+    <select id="findByUserId" parameterType="long" resultMap="BaseResultMap">
+        SELECT r.<include refid="Base_Column_List"/>
+        FROM sso_roles r
+        INNER JOIN sso_user_roles ur ON r.id = ur.role_id
+        WHERE ur.user_id = #{userId}
+        ORDER BY r.level DESC
+    </select>
+
+    <!-- 根据角色等级查找角色 -->
+    <select id="findByLevel" parameterType="int" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM sso_roles
+        WHERE level = #{level}
+        ORDER BY date_created DESC
+    </select>
+
+    <!-- 插入新角色 -->
+    <insert id="insert" parameterType="org.example.ssoserver.persistence.entity.RoleEntity" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sso_roles (
+            date_created, last_modified, record_status, remarks, sort_priority, version,
+            role_name, role_type, level
+        ) VALUES (
+            #{dateCreated}, #{lastModified}, #{recordStatus}, #{remarks}, #{sortPriority}, #{version},
+            #{roleName}, #{roleType}, #{level}
+        )
+    </insert>
+
+    <!-- 更新角色信息 -->
+    <update id="update" parameterType="org.example.ssoserver.persistence.entity.RoleEntity">
+        UPDATE sso_roles
+        <set>
+            <if test="lastModified != null">last_modified = #{lastModified},</if>
+            <if test="recordStatus != null">record_status = #{recordStatus},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="sortPriority != null">sort_priority = #{sortPriority},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="roleName != null">role_name = #{roleName},</if>
+            <if test="roleType != null">role_type = #{roleType},</if>
+            <if test="level != null">level = #{level},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据ID删除角色 -->
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM sso_roles WHERE id = #{id}
+    </delete>
+
+</mapper>
